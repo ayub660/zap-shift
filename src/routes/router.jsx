@@ -4,8 +4,10 @@ import Home from "../pages/Home/Home/Home";
 import Coverage from "../pages/Coverage/Coverage";
 import AuthLayout from "../layouts/AuthLayout";
 import Login from "../pages/Auth/Login/Login";
-import { register } from "swiper/element";
-import Register from "../pages/Auth/Register/register";
+// import { register } from "swiper/element";
+import PrivateRoute from '../routes/PrivateRoute';
+import Rider from '../pages/Rider/Rider';
+import Register from '../pages/Auth/Register/Register';
 
 export const router = createBrowserRouter([
     {
@@ -15,6 +17,11 @@ export const router = createBrowserRouter([
             {
                 index: true,
                 Component: Home
+            },
+            {
+                path: 'rider',
+                element: <PrivateRoute><Rider></Rider></PrivateRoute>
+
             },
             {
                 path: 'coverage',
