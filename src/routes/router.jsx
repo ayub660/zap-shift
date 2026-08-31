@@ -8,6 +8,7 @@ import Login from "../pages/Auth/Login/Login";
 import PrivateRoute from '../routes/PrivateRoute';
 import Rider from '../pages/Rider/Rider';
 import Register from '../pages/Auth/Register/Register';
+import SendParcel from "../pages/sendParcel/sendParcel";
 
 export const router = createBrowserRouter([
     {
@@ -22,6 +23,11 @@ export const router = createBrowserRouter([
                 path: 'rider',
                 element: <PrivateRoute><Rider></Rider></PrivateRoute>
 
+            },
+            {
+                path: 'send-parcel',
+                element: <PrivateRoute><SendParcel></SendParcel></PrivateRoute>,
+                loader: () => fetch('/serviceCenters.json').then(res => res.json())
             },
             {
                 path: 'coverage',

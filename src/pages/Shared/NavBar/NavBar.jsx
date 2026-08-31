@@ -17,6 +17,7 @@ const NavBar = () => {
     const links = <>
         <li><NavLink to="">Services</NavLink></li>
         <li><NavLink to="">About Us</NavLink></li>
+        <li><NavLink to="/send-parcel">Send parcel</NavLink></li>
         <li><NavLink to="/coverage">Coverage</NavLink></li>
 
     </>
