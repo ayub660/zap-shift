@@ -20,6 +20,11 @@ const NavBar = () => {
         <li><NavLink to="/send-parcel">Send parcel</NavLink></li>
         <li><NavLink to="/coverage">Coverage</NavLink></li>
 
+{
+    user && <>
+    <li><NavLink to="/dashboard/my-parcels">My parcels</NavLink></li>
+    </>
+}
     </>
     return (
         <div className="navbar bg-base-100 shadow-sm">

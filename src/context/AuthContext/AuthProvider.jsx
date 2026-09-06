@@ -8,11 +8,11 @@ const googleProvider = new GoogleAuthProvider();
 
 
 const AuthProvider = ({ children }) => {
-    // ১. স্টেটগুলো সব সময় কম্পোনেন্টের ভেতরে থাকতে হবে
+    
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
 
-    // ২. অথেনটিকেশন ফাংশনসমূহ
+    
     const registerUser = (email, password) => {
         setLoading(true);
         return createUserWithEmailAndPassword(auth, email, password);
@@ -38,11 +38,11 @@ const AuthProvider = ({ children }) => {
     }
 
 
-    // ৩. Observer (ইউজার আছে কি নেই তা চেক করা)
+    
     useEffect(() => {
         const unSubscribe = onAuthStateChanged(auth, (currentUser) => {
             setUser(currentUser);
-            setLoading(false); // ডাটা চেক করা শেষ হলে loading false হবে
+            setLoading(false); 
         });
 
         return () => {
