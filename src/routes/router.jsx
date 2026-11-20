@@ -15,6 +15,8 @@ import Payment from "../pages/Dashboard/Payment/Payment";
 import PaymentSuccess from "../pages/Dashboard/Payment/PaymentSuccess";
 import PaymentCancelled from "../pages/Dashboard/Payment/PaymentCancelled";
 import PaymentHistory from "../pages/Dashboard/PaymentHistory/PaymentHistory";
+import ApprovedRiders from "../pages/Dashboard/ApprovedRiders/ApprovedRiders";
+import UsersManagement from "../pages/Dashboard/UsersManagement/UserManagement";
 
 export const router = createBrowserRouter([
     {
@@ -27,7 +29,8 @@ export const router = createBrowserRouter([
             },
             {
                 path: 'rider',
-                element: <PrivateRoute><Rider></Rider></PrivateRoute>
+                element: <PrivateRoute><Rider></Rider></PrivateRoute>,
+                loader: () => fetch('/serviceCenters.json').then(res => res.json())
 
             },
             {
@@ -74,6 +77,7 @@ export const router = createBrowserRouter([
             Component: PaymentHistory
 
            },
+
            
 
             {
@@ -83,6 +87,14 @@ export const router = createBrowserRouter([
             {
                 path: 'payment-cancelled',
                 Component: PaymentCancelled
+            },
+            {
+                path: 'approve-riders',
+                Component: ApprovedRiders
+            },
+            {
+                path: 'users-management',
+                Component: UsersManagement
             }
         ]
     }

@@ -1,9 +1,11 @@
 import React from 'react';
 import { CiDeliveryTruck } from 'react-icons/ci';
-import { FaRegCreditCard } from 'react-icons/fa';
+import { FaMotorcycle, FaRegCreditCard, FaUser } from 'react-icons/fa';
 import { Link, NavLink, Outlet } from 'react-router';
+import useRole from '../hooks/UseRoles';
 
 const DashboardLayout = () => {
+  const {role} = useRole();
     return (
        <div className="drawer lg:drawer-open max-w-7xl mx-auto">
   <input id="my-drawer-4" type="checkbox" className="drawer-toggle inline" />
@@ -49,6 +51,27 @@ const DashboardLayout = () => {
         <span className="is-drawer-close:hidden">Payment History</span>
     </NavLink>
 </li>
+
+{
+role === 'admin' && <>
+
+<li>
+    <NavLink className="is-drawer-close:tooltip is-drawer-close:tooltip-right" data-tip="Approved Riders"  
+      to="/dashboard/approve-riders">
+        <FaMotorcycle />
+        <span className="is-drawer-close:hidden">Approve Riders</span>
+    </NavLink>
+</li>
+<li>
+    <NavLink className="is-drawer-close:tooltip is-drawer-close:tooltip-right" data-tip="Users Management"  
+      to="/dashboard/users-management">
+        <FaUser></FaUser>
+        <span className="is-drawer-close:hidden">Users Management</span>
+    </NavLink>
+</li>
+</>
+}
+
         {/* List item */}
         <li>
           <button className="is-drawer-close:tooltip is-drawer-close:tooltip-right" data-tip="Settings">

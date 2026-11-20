@@ -18,6 +18,7 @@ const NavBar = () => {
         <li><NavLink to="">Services</NavLink></li>
         <li><NavLink to="">About Us</NavLink></li>
         <li><NavLink to="/send-parcel">Send parcel</NavLink></li>
+        <li><NavLink to="/rider">Be a Rider</NavLink></li>
         <li><NavLink to="/coverage">Coverage</NavLink></li>
 
 {
@@ -40,8 +41,14 @@ const NavBar = () => {
 
                     </ul>
                 </div>
-                <div className="btn btn-ghost text-xl">
-                    <Logo></Logo>
+                <div >
+                    <span>
+                        className= "btn btn-ghost text-xl "
+                        <Logo></Logo>
+                    </span>
+               
+    
+    
                 </div>
             </div>
             <div className="navbar-center hidden lg:flex">
