@@ -17,6 +17,8 @@ import PaymentCancelled from "../pages/Dashboard/Payment/PaymentCancelled";
 import PaymentHistory from "../pages/Dashboard/PaymentHistory/PaymentHistory";
 import ApprovedRiders from "../pages/Dashboard/ApprovedRiders/ApprovedRiders";
 import UsersManagement from "../pages/Dashboard/UsersManagement/UserManagement";
+import AdminRoute from "./AdminRoute";
+import AssignedRiders from "../pages/Dashboard/AssignRiders/AssignedRiders";
 
 export const router = createBrowserRouter([
     {
@@ -90,11 +92,18 @@ export const router = createBrowserRouter([
             },
             {
                 path: 'approve-riders',
-                Component: ApprovedRiders
+               
+                element : <AdminRoute><ApprovedRiders></ApprovedRiders></AdminRoute>
+            },
+             {
+                path: 'assign-riders',
+               
+                element : <AdminRoute><AssignedRiders></AssignedRiders></AdminRoute>
             },
             {
                 path: 'users-management',
-                Component: UsersManagement
+                
+                element: <AdminRoute><UsersManagement></UsersManagement></AdminRoute>
             }
         ]
     }

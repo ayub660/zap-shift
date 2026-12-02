@@ -57,7 +57,8 @@ const handleApproval = rider => {
                             <th>Name</th>
                             <th>Email</th>
                             <th>District</th>
-                            <th>Status</th>
+                            <th>Application Status</th>
+                            <th>Work Status</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
@@ -74,6 +75,7 @@ const handleApproval = rider => {
                                       {rider.status}
                                         </p>
                                         </td>
+                                        <td>{rider.workStatus}</td>
                                     <td>
                                         <button
                                          onClick={ () =>handleApproval(rider)} className='btn'>

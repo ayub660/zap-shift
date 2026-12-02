@@ -3,6 +3,7 @@ import { CiDeliveryTruck } from 'react-icons/ci';
 import { FaMotorcycle, FaRegCreditCard, FaUser } from 'react-icons/fa';
 import { Link, NavLink, Outlet } from 'react-router';
 import useRole from '../hooks/UseRoles';
+import { RiEBikeFill } from "react-icons/ri";
 
 const DashboardLayout = () => {
   const {role} = useRole();
@@ -60,6 +61,13 @@ role === 'admin' && <>
       to="/dashboard/approve-riders">
         <FaMotorcycle />
         <span className="is-drawer-close:hidden">Approve Riders</span>
+    </NavLink>
+</li>
+<li>
+    <NavLink className="is-drawer-close:tooltip is-drawer-close:tooltip-right" data-tip="Assign Riders"  
+      to="/dashboard/assign-riders">
+        <RiEBikeFill />
+        <span className="is-drawer-close:hidden">Assign Riders</span>
     </NavLink>
 </li>
 <li>

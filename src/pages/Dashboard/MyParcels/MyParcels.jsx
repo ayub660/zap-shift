@@ -77,7 +77,8 @@ const handlePayment = async (parcel)=>{
         <th></th>
         <th>Name</th>
         <th>Cost</th>
-        <th>Payment </th>
+         <th>Payment </th>
+        <th>Tracking id </th>
           <th>Delivery Status</th>
         <th>Actions</th>
       </tr>
@@ -97,7 +98,8 @@ const handlePayment = async (parcel)=>{
             
             }
         </td>
-        <td>{parcel.deliveryStatus}</td>
+        <td>{parcel.trackingId}</td>
+         <td>{parcel.deliveryStatus}</td>
         <td>
              <button className='btn btn-square
              hover:bg-primary'>
